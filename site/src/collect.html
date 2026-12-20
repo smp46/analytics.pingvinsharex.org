@@ -44,10 +44,14 @@ title: What we collect
 
 <h3>Config map</h3>
 <p>
-  <code>config</code> has one entry for every setting on the configuration page. The value
-  is <code>true</code> when the setting differs from its default and <code>false</code>
-  when it does not. For example <code>smtp.host: true</code> means someone entered an SMTP
-  host, not which host. Secret settings work the same way. The categories
+  <code>config</code> has one entry for each setting on the configuration page, except
+  child settings of a feature. The value is <code>true</code> when the setting differs from
+  its default and <code>false</code> when it does not. For example
+  <code>general.appName: true</code> means someone changed the app name, not what it is.
+  Child settings of S3, SMTP, LDAP, OAuth providers, legal, Redis and the custom
+  password policy are never sent, only whether the feature is turned on. Email templates are
+  never sent either, but two behaviour toggles are kept: <code>email.sendHtmlEmails</code> and
+  <code>email.shareRecipientsReplyToCreator</code>. The categories
   <code>internal</code>, <code>initUser</code> and <code>analytics</code> are left out.
 </p>
 
