@@ -1,4 +1,4 @@
-# pingvin-share-x-analytics
+# analytics.pingvinsharex.org
 
 Collector and dashboard for Pingvin Share X opt-in usage analytics, served at https://analytics.pingvinsharex.org.
 
