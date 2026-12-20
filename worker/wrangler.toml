@@ -3,6 +3,10 @@ compatibility_date = "2026-01-01"
 main = "./src/index.ts"
 send_metrics = false
 workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = false 
 
 # Daily at 00:05 UTC: delete installs unseen for 60 days, write aggregates
 [triggers]
