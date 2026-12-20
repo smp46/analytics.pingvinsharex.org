@@ -3,3 +3,4 @@ dist
 worker/worker
 site/src/_data/*.json
 .vscode/settings.json
+.wrangler

@@ -1,50 +1,15 @@
-import { Toucan } from "toucan-js";
-import { handlePostWrapper } from "./handlers/post";
-import { handleSchedule } from "./handlers/schedule";
-import { FetchWorkerEvent, ScheduledWorkerEvent } from "./data";
-
-const sentryClient = (
-  event: FetchWorkerEvent | ScheduledWorkerEvent,
-  handler: string
-) => {
-  const client = new Toucan({
-    dsn: event.env.SENTRY_DSN,
-    requestDataOptions: {
-      allowedHeaders: ["user-agent", "cf-ray"],
-    },
-    // request does not exist on ScheduledEvent
-    request: "request" in event ? event.request : undefined,
-    context: event.ctx,
-    environment: event.env.WORKER_ENV,
-    initialScope: {
-      tags: {
-        handler,
-      },
-    },
-  });
-
-  return client;
-};
+import { handleAggregates } from "./handlers/aggregates";
+import { handleReport, ReportEnv } from "./handlers/report";
+import { runDaily } from "./storage";
 
 export default {
-  fetch: async (
-    request: FetchWorkerEvent["request"],
-    env: FetchWorkerEvent["env"],
-    ctx: FetchWorkerEvent["ctx"]
-  ) => {
-    const event: FetchWorkerEvent = { request, env, ctx };
-    if (request.method === "POST") {
-      return await handlePostWrapper(event, sentryClient(event, "post"));
-    } else {
-      return new Response(null, { status: 405 });
-    }
+  async fetch(request: Request, env: ReportEnv): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/v1/report") return handleReport(request, env);
+    if (pathname.startsWith("/v1/aggregates")) return handleAggregates(request, env.KV);
+    return new Response(null, { status: 404 });
   },
-  scheduled: async (
-    controller: ScheduledWorkerEvent["controller"],
-    env: ScheduledWorkerEvent["env"],
-    ctx: ScheduledWorkerEvent["ctx"]
-  ) => {
-    const event: ScheduledWorkerEvent = { controller, env, ctx };
-    await handleSchedule(event, sentryClient(event, "schedule"));
+  async scheduled(controller: ScheduledController, env: ReportEnv): Promise<void> {
+    await runDaily(env.KV, controller.scheduledTime);
   },
-} as ExportedHandler;
+} satisfies ExportedHandler<ReportEnv>;
