@@ -1,0 +1,13 @@
+pingvin-share-x-analytics
+
+This project is derived from home-assistant/analytics.home-assistant.io
+(https://github.com/home-assistant/analytics.home-assistant.io), licensed under
+the Apache License, Version 2.0. Copyright remains with the original authors
+and contributors of that project.
+
+Modifications from the original:
+- Rebranded for Pingvin Share X (names, README, devcontainer, package names).
+- Removed Netlify and Home Assistant deployment config, the Home Assistant AI
+  policy and the upstream worker publish workflow.
+- The worker payload schema and the site are being replaced with Pingvin Share X
+  specific code.

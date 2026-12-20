@@ -1,5 +1,5 @@
 {
-  "name": "Home Assistant Analytics",
+  "name": "Pingvin Share X Analytics",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
   "context": "..",
   "remoteEnv": {

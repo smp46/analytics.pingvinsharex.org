@@ -1,4 +1,5 @@
 {
+  "name": "pingvin-share-x-analytics-worker",
   "main": "worker.js",
   "private": true
 }
