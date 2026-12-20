@@ -1,4 +1,4 @@
-# pingvin-share-x-analytics
+# [pingvin-share-x-analytics](https://github.com/smp46/analytics.pingvinsharex.org)
 
 Collector and dashboard for Pingvin Share X opt-in usage analytics, served at https://analytics.pingvinsharex.org.
 
