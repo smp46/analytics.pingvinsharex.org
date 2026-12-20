@@ -1,4 +1,4 @@
-# [pingvin-share-x-analytics](https://github.com/smp46/analytics.pingvinsharex.org)
+# pingvin-share-x-analytics
 
 Collector and dashboard for Pingvin Share X opt-in usage analytics, served at https://analytics.pingvinsharex.org.
 
@@ -17,4 +17,4 @@ Route `analytics.pingvinsharex.org/v1/*` to the worker so the dashboard and the 
 
 ## Credits
 
-Derived from [home-assistant/analytics.home-assistant.io](https://github.com/home-assistant/analytics.home-assistant.io), licensed under Apache-2.0. See `LICENSE` and `NOTICE`.
+Forked from [home-assistant/analytics.home-assistant.io](https://github.com/home-assistant/analytics.home-assistant.io), licensed under Apache-2.0. See `LICENSE` and `NOTICE`.
