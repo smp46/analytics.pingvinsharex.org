@@ -1,76 +1,23 @@
----
-title: ""
-description: ""
-navigation:
-  - name: Installations
-    path: /
-    matchPath: /index
-  - name: Statistics
-    path: /statistics
-  - name: Integrations
-    path: /integrations
-  - name: Apps
-    path: /apps
----
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% if title %}{{ title }} | {% endif %}Home Assistant Analytics</title>
+    <title>{% if title %}{{ title }} | {% endif %}Pingvin Share X usage analytics</title>
     <meta
-      property="og:title"
-      content="{% if title %}{{ title }} | {% endif %}Home Assistant Analytics"
-    />
-    <meta property="og:site_name" content="Home Assistant Analytics" />
-    <meta property="og:url" content="https://analytics.home-assistant.io/" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:description"
-      content="Summary of the collected Home Assistant usage statistics."
-    />
-    <meta
-      property="og:image"
-      content="https://brands.home-assistant.io/analytics/icon.png"
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@home_assistant" />
-    <meta name="twitter:title" content="Home Assistant Analytics" />
-    <meta
-      name="twitter:description"
-      content="Summary of the collected Home Assistant usage statistics."
-    />
-    <meta
-      name="twitter:image"
-      content="https://brands.home-assistant.io/analytics/icon.png"
-    />
-    <meta name="viewport" content="width=device-width" />
-
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://brands.home-assistant.io/analytics/icon.png"
+      name="description"
+      content="Aggregated usage numbers from Pingvin Share X instances that opted in."
     />
     <link href="/static/styles.css" rel="stylesheet" />
-    {{ extra_head_contents }}
   </head>
   <body>
     <div class="container">
       <header class="nav-bar">
-        <a href="/"><h1 class="nav-title">Home Assistant Analytics</h1></a>
+        <a href="/"><h1 class="nav-title">Pingvin Share X usage analytics</h1></a>
         <nav>
           <ul>
-            {% for nav in navigation %}
-            <li>
-              <a
-                class="{% if page.filePathStem == nav.matchPath or page.filePathStem == nav.path %}active{% endif %}"
-                href="{{ nav.path }}"
-                >
-                {{ nav.name }}
-              </a>
-            </li>
-            {% endfor %}
+            <li><a class="{% if page.url == '/' %}active{% endif %}" href="/">Dashboard</a></li>
+            <li><a class="{% if page.url == '/collect/' %}active{% endif %}" href="/collect/">What we collect</a></li>
           </ul>
         </nav>
       </header>
@@ -80,15 +27,9 @@ navigation:
       </main>
 
       <footer class="footer">
-        <span>Home Assistant Analytics</span>
-        <span class="serperator">–</span>
-        <a
-          title="Documentation"
-          href="https://www.home-assistant.io/integrations/analytics"
-          target="_blank"
-        >
-          Learn more about how this data is gathered
-        </a>
+        <span>Only instances that turned analytics on are counted.</span>
+        <a href="{{ site.docsUrl }}">Documentation</a>
+        <!-- TODO: public repo url -->
       </footer>
     </div>
   </body>

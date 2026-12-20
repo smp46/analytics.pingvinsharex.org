@@ -1,19 +1,11 @@
 {
   "name": "pingvin-share-x-analytics",
-  "dependencies": {
-    "chart.js": "^4.5.1",
-    "chartjs-adapter-date-fns": "^3.0.0",
-    "svg-pan-zoom": "^3.6.2",
-    "svgmap": "^2.21.0"
-  },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6",
     "@cloudflare/workers-types": "^3.17.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.0.0",
     "jest": "^30.5.2",
-    "memoize-one": "^6.0.0",
-    "moment": "^2.31.0",
     "ts-jest": "^29.4.12",
     "ts-loader": "^9.6.2",
     "typescript": "^5.9.3",

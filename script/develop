@@ -1,5 +1,6 @@
 #! /bin/sh
-# Develop the site
+# Develop the site. Set ANALYTICS_API_BASE (for example http://localhost:8787)
+# to point the dashboard at a local worker.
 
 # Stop on errors
 set -e
@@ -7,12 +8,6 @@ set -e
 cd "$(dirname "$0")/.."
 
 rm -rf ./site/dist
-mkdir -p ./site/src/_data
-
-curl -sSLf https://analytics.home-assistant.io/data.json | jq . > ./site/src/_data/data.json
-curl -sSLf https://analytics.home-assistant.io/custom_integrations.json | jq . > ./site/src/_data/custom_integrations.json
-curl -sSLf https://analytics.home-assistant.io/addons.json | jq . > ./site/src/_data/addons.json
-curl -sSLf https://www.home-assistant.io/integrations.json | jq . > ./site/src/_data/integration_details.json
 
 if [ ! -d node_modules ]; then
   script/bootstrap

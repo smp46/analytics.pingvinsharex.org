@@ -1,0 +1,67 @@
+---
+layout: base
+title: What we collect
+---
+
+<h2>What we collect</h2>
+<p>
+  Pingvin Share X can send one anonymous report per day. It is off by default and
+  nothing is sent until an admin turns it on. Full details are in the
+  <a href="{{ site.docsUrl }}">documentation</a>.
+</p>
+
+<h3>Report fields</h3>
+<table>
+  <thead><tr><th>Field</th><th>Values</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>uuid</code></td><td>random UUIDv4</td><td>Instance ID, generated when analytics is enabled. Not derived from anything on the machine. Deleted when analytics is turned off.</td></tr>
+    <tr><td><code>schema</code></td><td><code>1</code></td><td>Version of the report format.</td></tr>
+    <tr><td><code>consent</code></td><td><code>1</code></td><td>Version of the consent the admin agreed to.</td></tr>
+    <tr><td><code>version</code></td><td>for example <code>2.4.0</code>, or <code>0.0.0-unknown</code></td><td>Pingvin Share X version.</td></tr>
+    <tr><td><code>install</code></td><td><code>docker</code>, <code>other</code></td><td>Whether the Docker image is used.</td></tr>
+    <tr><td><code>arch</code></td><td><code>x64</code>, <code>arm64</code>, <code>other</code></td><td>CPU architecture.</td></tr>
+    <tr><td><code>database</code></td><td><code>sqlite</code>, <code>postgres</code></td><td>Database type, from the scheme of <code>DATABASE_URL</code>. The URL is never sent.</td></tr>
+    <tr><td><code>config_source</code></td><td><code>ui</code>, <code>yaml</code></td><td>Whether settings come from the admin UI or a <code>config.yaml</code>.</td></tr>
+    <tr><td><code>clamav</code></td><td><code>true</code>, <code>false</code></td><td>Whether a ClamAV server was reachable.</td></tr>
+    <tr><td><code>config</code></td><td>object of <code>"&lt;category&gt;.&lt;name&gt;": true/false</code></td><td>One entry per setting. <code>true</code> if it differs from its default. The value itself is never sent. See below.</td></tr>
+    <tr><td><code>users</code></td><td>count bucket</td><td>Number of users.</td></tr>
+    <tr><td><code>totp_users</code></td><td>count bucket</td><td>Number of users with two-factor authentication.</td></tr>
+    <tr><td><code>active_shares</code></td><td>count bucket</td><td>Shares that have not expired, including shares set to never expire.</td></tr>
+    <tr><td><code>active_reverse_shares</code></td><td>count bucket</td><td>Reverse share links that have not expired and still have uses left.</td></tr>
+    <tr><td><code>storage_used</code></td><td><code>&lt;1GB</code>, <code>1-10GB</code>, <code>10-100GB</code>, <code>100GB-1TB</code>, <code>&gt;1TB</code></td><td>Total size of stored files.</td></tr>
+  </tbody>
+</table>
+
+<p>
+  Count buckets are <code>0</code>, <code>1</code>, <code>2-5</code>, <code>6-10</code>,
+  <code>11-50</code>, <code>51-200</code>, <code>201-1000</code> and <code>1000+</code>.
+  Exact counts are never sent.
+</p>
+<p>
+  Reports contain no hostnames, URLs, email addresses, usernames, file names, file types
+  or share contents.
+</p>
+
+<h3>Config map</h3>
+<p>
+  <code>config</code> has one entry for every setting on the configuration page. The value
+  is <code>true</code> when the setting differs from its default and <code>false</code>
+  when it does not. For example <code>smtp.host: true</code> means someone entered an SMTP
+  host, not which host. Secret settings work the same way. The categories
+  <code>internal</code>, <code>initUser</code> and <code>analytics</code> are left out.
+</p>
+
+<h3>What the collector stores</h3>
+<ul>
+  <li>No IP address is stored and requests are not logged.</li>
+  <li>The country of the request is recorded, as reported by Cloudflare.</li>
+  <li>Reports that do not match the format above are rejected.</li>
+  <li>An instance's entry is deleted 60 days after its last report.</li>
+  <li>Only aggregates are public. Any group with fewer than 5 instances is shown as <code>&lt;5</code>.</li>
+</ul>
+
+<p>
+  The numbers only cover instances that opted in. The collector source code is public
+  <!-- TODO: public repo url -->
+  and will be linked here.
+</p>

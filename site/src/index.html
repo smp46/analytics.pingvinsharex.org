@@ -1,265 +1,48 @@
 ---
 layout: base
-title: Installations
-
-extra_head_contents: <script src="/static/svg-pan-zoom.min.js"></script>
-  <script src="/static/svgMap.min.js"></script>
-  <script src="/static/chart.umd.js"></script>
-  <script src="/static/chartjs-adapter-date-fns.bundle.min.js"></script>
-  <link href="/static/svgMap.min.css" rel="stylesheet">
 ---
 
-<style>
-  .intro {
-    display: flex;
-    flex-direction: row;
-    column-gap: 3em;
-    row-gap: 1em;
-    margin-bottom: 1em;
-  }
-  .intro > * {
-    flex: 1;
-  }
-  .chart-title {
-    color: var(--secondary-text-color);
-  }
-  canvas {
-    margin-bottom: 32px;
-  }
-  .half {
-    display: flex;
-  }
-  .half > * {
-    flex: 1;
-    margin: 0 16px;
-  }
-  @media only screen and (max-width: 800px) {
-    .intro {
-      flex-direction: column;
-    }
-  }
-  @media only screen and (max-width: 600px) {
-    .half {
-      flex-direction: column-reverse;
-    }
-  }
-</style>
+<p class="note">
+  These numbers only cover instances whose admin turned analytics on, so read them as
+  "of the instances that report". Groups with fewer than 5 instances are shown as
+  <code>&lt;5</code>. See <a href="/collect/">what we collect</a>.
+</p>
 
-<div class="intro">
-  <div>
-    Home Assistant allows users to share their usage data. It is used to
-    influence Home Assistant development priorities and to convince
-    manufacturers to add local control and privacy-focused features.
+<div id="status" class="note">Loading…</div>
+
+<div id="dashboard" hidden>
+  <div class="card">
+    <div class="stats">
+      <div><span>Active installs, last 24 hours</span><b class="big" id="active-24h"></b></div>
+      <div><span>Active installs, last 30 days</span><b class="big" id="active-30d"></b></div>
+      <div><span>Data from</span><b id="generated"></b></div>
+    </div>
   </div>
-  <div>
-    Analytics in Home Assistant are opt-in and do not reflect the entire Home
-    Assistant userbase. We estimate that less than a fourth of all Home Assistant
-    users opt in.
+
+  <div class="card wide">
+    <h2>Active installs (24 hours) over time</h2>
+    <div id="history"></div>
+  </div>
+
+  <div class="grid wide" id="groups"></div>
+
+  <div class="card wide">
+    <h2>Settings changed from default</h2>
+    <p class="note">
+      Share of reporting instances that changed each setting. Only the fact that a
+      setting changed is reported, never its value.
+    </p>
+    <table id="config">
+      <thead>
+        <tr><th>Setting</th><th class="num">Reporting</th><th class="num">Changed</th><th class="num">Changed %</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p><button id="config-more" type="button" hidden>Show all settings</button></p>
   </div>
 </div>
-
-<div class="chart-title">
-  {{ data.history.last.active_installations | formatNumber }} Active Home
-  Assistant Installations
-</div>
-<canvas id="installationsChart" style="width: 100%"></canvas>
-
-<div class="chart-title">Version history</div>
-<canvas id="versionHistoryChart" style="width: 100%"></canvas>
-
-<div class="half">
-  <div>
-    <div class="chart-title">Last releases</div>
-    <canvas id="lastReleaseChart" style="width: 100%"></canvas>
-  </div>
-  <div>
-    <div class="chart-title">Installation types</div>
-    <canvas id="installationTypesChart" style="width: 100%"></canvas>
-  </div>
-</div>
-
-<div class="half">
-  <div>
-    <div class="chart-title">Top 5 used operating system versions</div>
-    <canvas id="top5OSversionChart" style="width: 100%"></canvas>
-  </div>
-  <div>
-    <div class="chart-title">Board types</div>
-    <canvas id="boardTypesChart" style="width: 100%"></canvas>
-  </div>
-</div>
-
-<div id="svgMap"></div>
 
 <script>
-  const darkMode = window.matchMedia("(prefers-color-scheme:dark)").matches;
-
-  Chart.defaults.color = darkMode ? "#9b9b9b" : "#727272";
-  Chart.defaults.borderColor = darkMode ? "#202020" : "#ffffff";
-  Chart.defaults.plugins.legend.position = "right";
-
-  new Chart("installationsChart", {
-    type: "line",
-    options: {
-      parsing: false,
-      responsive: false,
-      scales: {
-        x: {
-          type: 'time',
-        }
-      }
-    },
-    data: {
-      datasets: {{ data.history | mergeInstallationHistory }},
-    }
-  });
-
-  new Chart("versionHistoryChart", {
-    type: "line",
-    options: {
-      parsing: false,
-      responsive: false,
-      scales: {
-        x: {
-          type: 'time',
-        }
-      }
-    },
-    data: {
-      datasets: {{ data.history | mergeVersionHistory }},
-    }
-  });
-
-  new Chart("lastReleaseChart", {
-    type: "pie",
-    options: {
-      plugins: {
-        tooltip: {
-          enabled: true,
-          callbacks: {
-            footer: (item) => {
-              let sum = 0;
-              item[0].dataset.data.forEach(data => { sum += Number(data) });
-              return `${(item[0].parsed * 100 / sum).toFixed(2)}%`;
-            }
-          }
-        },
-      },
-    },
-    data: {
-      labels: {{ data.current.versions | versionSummary | keys | json }},
-      datasets: [{
-        data: {{ data.current.versions | versionSummary | values | json }},
-        backgroundColor: {{ data.current.versions | versionSummary | keys | randomColors }}
-      }]
-    }
-  });
-
-  new Chart("installationTypesChart", {
-    type: "pie",
-    options: {
-      plugins: {
-        tooltip: {
-          enabled: true,
-          callbacks: {
-            footer: (item) => {
-              let sum = 0;
-              item[0].dataset.data.forEach(data => { sum += Number(data) });
-              return `${(item[0].parsed * 100 / sum).toFixed(2)}%`;
-            }
-          }
-        },
-      },
-    },
-    data: {
-      labels: [
-        "Operating System",
-        "Container",
-        "Supervised",
-        "Core"
-      ],
-      datasets: [{
-        data: [
-          {{ data.current.installation_types.os }},
-          {{ data.current.installation_types.container }},
-          {{ data.current.installation_types.supervised }},
-          {{ data.current.installation_types.core }}
-        ],
-        backgroundColor: [
-          "{{ "Operating System" | randomColor }}",
-          "{{ "Container" | randomColor }}",
-          "{{ "Supervised" | randomColor }}",
-          "{{ "Core" | randomColor }}"
-        ]
-      }]
-    }
-  });
-
-  new Chart("top5OSversionChart", {
-    type: "pie",
-    options: {
-      plugins: {
-        tooltip: {
-          enabled: true,
-          callbacks: {
-            footer: (item) => {
-              let sum = 0;
-              item[0].dataset.data.forEach(data => { sum += Number(data) });
-              return `${(item[0].parsed * 100 / sum).toFixed(2)}%`;
-            }
-          }
-        },
-      },
-    },
-    data: {
-      labels: {{ data.current.operating_system.versions | osVersionSummary | keys | json }},
-      datasets: [{
-        data: {{ data.current.operating_system.versions | osVersionSummary | values | json }},
-        backgroundColor: {{ data.current.operating_system.versions | osVersionSummary | keys | randomColors }}
-      }]
-    }
-  });
-
-  new Chart("boardTypesChart", {
-    {%- assign sorted = data.current.operating_system.boards | sortBoards -%}
-    type: "pie",
-    options: {
-      plugins: {
-        tooltip: {
-          enabled: true,
-          callbacks: {
-            footer: (item) => {
-              let sum = 0;
-              item[0].dataset.data.forEach(data => { sum += Number(data) });
-              return `${(item[0].parsed * 100 / sum).toFixed(2)}%`;
-            }
-          }
-        },
-      },
-    },
-    data: {
-      labels: {{ sorted.labels | json }},
-      datasets: [{
-        data: {{ sorted.data | json }},
-        backgroundColor: {{ sorted.backgroundColor | json }},
-      }]
-    }
-  });
-
-  new svgMap({
-    targetElementID: 'svgMap',
-    colorMin: "#80CBC4",
-    colorMax: "#004D40",
-    hideFlag: true,
-    initialZoom: 1.0,
-    data: {
-            data: {
-              installations: {
-                format: "{0} Installations",
-              },
-            },
-            applyData: "installations",
-            values: {{ data.current.countries | countriesForMap }},
-          },
-  });
+  window.ANALYTICS_API_BASE = {{ site.apiBase | jsonify }};
 </script>
+<script src="/static/dashboard.js"></script>
