@@ -7,7 +7,7 @@ export const VERSION_REGEX =
   /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 export const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-export const CONFIG_KEY_REGEX = /^[a-zA-Z]+\.[a-zA-Z0-9-]+$/;
+export const CONFIG_KEY_REGEX = /^[a-zA-Z][a-zA-Z0-9]*\.[a-zA-Z0-9-]+$/;
 
 export const MAX_STRING = 32;
 export const MAX_CONFIG_KEYS = 400;

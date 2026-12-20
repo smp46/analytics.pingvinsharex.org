@@ -8,6 +8,9 @@ describe("validatePayload", () => {
   it("accepts a valid payload", () => {
     expect(validatePayload(payload()).ok).toBe(true);
   });
+  it("accepts config keys with digits in category", () => {
+    expect(validatePayload(payload({ config: { "s3.enabled": true, "oauth.github-enabled": true, "cache.redis-enabled": true, "security.customPasswordPolicy": true } })).ok).toBe(true);
+  });
   it("accepts prerelease/build versions and unknown config keys", () => {
     expect(validatePayload(payload({ version: "1.0.0-rc.1+build.5" })).ok).toBe(true);
     expect(validatePayload(payload({ config: { "new.some-key": true } })).ok).toBe(true);
