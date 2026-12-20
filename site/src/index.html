@@ -42,7 +42,4 @@ layout: base
   </div>
 </div>
 
-<script>
-  window.ANALYTICS_API_BASE = {{ site.apiBase | jsonify }};
-</script>
-<script src="/static/dashboard.js"></script>
+<script src="/static/dashboard.js" data-api-base="{{ site.apiBase }}"></script>

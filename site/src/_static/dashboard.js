@@ -1,7 +1,9 @@
 (function () {
   "use strict";
 
-  var API = (window.ANALYTICS_API_BASE || "") + "/v1/aggregates";
+  var API =
+    ((document.currentScript && document.currentScript.getAttribute("data-api-base")) || "") +
+    "/v1/aggregates";
   var HISTORY_LIMIT = 90;
   var CONFIG_PREVIEW = 25;
 

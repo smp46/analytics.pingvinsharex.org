@@ -1,5 +1,6 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_static": "static" });
+  eleventyConfig.addPassthroughCopy("src/_headers");
 
   return {
     dir: {
